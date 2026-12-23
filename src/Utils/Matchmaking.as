@@ -20,6 +20,7 @@ namespace Matchmaking {
                 Log::Log("Match found !", true);
                 Audio::PlaySound(Audio::Sounds::MatchFound);
                 TM::FlashWindow();
+                if (Setting_MatchFoundForeground) Display::Foreground();
             } else if (dataType == "matchmakingEnded") {
                 if (g_inMatch == true) {
                         // Refresh player points after the match

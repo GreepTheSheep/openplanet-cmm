@@ -5,6 +5,9 @@ int Setting_NotificationsVolume = 15;
 string Setting_MatchFoundAudio = Audio::MatchFoundSounds.GetKeys()[0];
 
 [Setting hidden]
+bool Setting_MatchFoundForeground = false;
+
+[Setting hidden]
 uint Setting_LastSelectedMatchmakingIndex = 0;
 
 [Setting hidden]
@@ -33,6 +36,8 @@ void RenderUISettingsTab() {
         UI::Text("Match found Notification sound");
 
         if (UI::Button(Icons::FileAudioO + " Test sound")) Audio::PlaySound(Audio::Sounds::MatchFound);
+
+        Setting_MatchFoundForeground = UI::Checkbox("Bring the game window to the foreground when a match is found", Setting_MatchFoundForeground);
         UI::TreePop();
     }
 }
