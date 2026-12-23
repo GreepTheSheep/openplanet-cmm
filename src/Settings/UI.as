@@ -1,5 +1,5 @@
 [Setting hidden]
-int Setting_NotificationsVolume = 15;
+int Setting_NotificationsVolume = 20;
 
 [Setting hidden]
 string Setting_MatchFoundAudio = Audio::MatchFoundSounds.GetKeys()[0];
@@ -21,7 +21,6 @@ void RenderUISettingsTab() {
         UI::SameLine();
         UI::Text((Setting_NotificationsVolume > 100 ? ("\\$f50"+Icons::ExclamationTriangle+"\\$z ") : "") + "Notifications Volume "+(Setting_NotificationsVolume == 0 ? Icons::Kenney::SoundOffAlt : Icons::Kenney::SoundOn));
         if (Setting_NotificationsVolume < 0) Setting_NotificationsVolume = 0;
-        else if (Setting_NotificationsVolume == 1215752191) UI::Text("\\$f00YEPLOUD"); // Max integer value
         else if (Setting_NotificationsVolume > 100) UI::Text("\\$f50"+Icons::ExclamationTriangle+"\\$z Very Loud Volume Ahead! \\$666you've been warned...");
         else if (Setting_NotificationsVolume > 50) UI::TextDisabled(Icons::ExclamationTriangle+" Notifications can be loud");
 
